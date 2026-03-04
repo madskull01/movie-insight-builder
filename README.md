@@ -1,36 +1,159 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎬 AI Movie Insight Builder
 
-## Getting Started
+A full-stack web application that provides AI-powered movie insights, including movie details, cast information, and audience sentiment analysis.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8)
 
+## ✨ Features
+
+- **Movie Search**: Enter any IMDb ID to fetch movie details
+- **Movie Details**: Display title, poster, cast, rating, year, runtime, genre, and plot
+- **AI Sentiment Analysis**: Analyze audience reviews and provide:
+  - Overall sentiment classification (positive/mixed/negative)
+  - AI-generated summary of audience reactions
+  - Score indicator with visual progress
+  - Key positive and negative points
+- **Reviews Display**: Show audience reviews with ratings
+- **Responsive Design**: Works perfectly on desktop and mobile
+- **Modern UI**: Beautiful dark theme with animations and glassmorphism effects
+
+## 🛠 Tech Stack
+
+- **Frontend**: Next.js 15 (React)
+- **Styling**: Tailwind CSS
+- **Language**: TypeScript
+- **API**: Next.js API Routes
+- **HTTP Client**: Axios
+- **Icons**: Lucide React
+
+### Why This Stack?
+
+1. **Next.js**: Provides excellent performance, SEO, and developer experience. The App Router enables modern React patterns and server-side rendering.
+
+2. **TypeScript**: Ensures type safety and better developer experience with IntelliSense and compile-time error checking.
+
+3. **Tailwind CSS**: Enables rapid UI development with utility-first classes and easy customization.
+
+4. **API Routes**: Built-in backend functionality eliminates the need for a separate server.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ installed
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd movie-insight-builder
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. (Optional) Set up OMDb API key:
+```bash
+# The app uses a demo API key by default
+# For production, create a .env.local file:
+echo "OMDB_API_KEY=your_api_key" > .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Run the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+## 📖 Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Enter an IMDb ID in the search box (e.g., `tt0133093` for The Matrix)
+2. Click "Search" or press Enter
+3. View the movie details, cast, AI sentiment analysis, and reviews
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Sample IMDb IDs to Try:
+- `tt0133093` - The Matrix
+- `tt0469641` - The Dark Knight
+- `tt4154796` - Avengers: Infinity War
+- `tt1049413` - Up
 
-## Deploy on Vercel
+## 🔧 Configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Environment Variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `OMDB_API_KEY` | OMDb API key for movie data | Demo key included |
+
+Get a free API key from [OMDb API](http://www.omdbapi.com/apikey.aspx)
+
+## 📁 Project Structure
+
+```
+movie-insight-builder/
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── movie/
+│   │   │       └── route.ts     # Movie API endpoint
+│   │   ├── globals.css          # Global styles
+│   │   ├── layout.tsx           # Root layout
+│   │   └── page.tsx             # Main page
+│   ├── components/
+│   │   ├── CastList.tsx         # Cast display
+│   │   ├── MovieCard.tsx        # Movie details card
+│   │   ├── ReviewList.tsx       # Reviews display
+│   │   ├── SearchInput.tsx      # Search form
+│   │   └── SentimentAnalysis.tsx # AI sentiment display
+│   └── types/
+│       └── movie.ts             # TypeScript interfaces
+├── public/
+├── package.json
+├── tailwind.config.ts
+├── tsconfig.json
+└── README.md
+```
+
+## 🎨 Design Features
+
+- **Dark Theme**: Modern dark color scheme with red accents
+- **Glassmorphism**: Semi-transparent cards with blur effects
+- **Animations**: Smooth fade-in and slide-in animations
+- **Responsive**: Mobile-first design that scales beautifully
+- **Custom Components**: Styled scrollbars, gradient text, skeleton loaders
+
+## 📝 Assumptions
+
+1. **Reviews**: For demonstration purposes, reviews are simulated. In production, they would be fetched from a reviews API or database.
+
+2. **Sentiment Analysis**: The AI sentiment analysis is implemented using a rule-based algorithm. For production, this could be enhanced with actual AI/ML models like OpenAI's GPT.
+
+3. **API Rate Limits**: The demo uses OMDb's free tier which has rate limits. For production, consider using a paid plan or caching strategies.
+
+## 🔬 Future Enhancements
+
+- [ ] Add actual AI-powered sentiment analysis using OpenAI API
+- [ ] Implement user authentication
+- [ ] Add movie favorites/watchlist functionality
+- [ ] Include more detailed cast information
+- [ ] Add movie trailers and additional media
+- [ ] Implement caching for better performance
+- [ ] Add unit and integration tests
+
+## 📄 License
+
+This project is created for the Brew Hiring Assignment and should not be shared publicly.
+
+## 👏 Acknowledgments
+
+- [OMDb API](http://www.omdbapi.com/) for movie data
+- [Lucide React](https://lucide.dev/) for icons
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+
