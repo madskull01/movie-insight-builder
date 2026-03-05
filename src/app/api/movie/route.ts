@@ -3,7 +3,7 @@ import axios from 'axios';
 import { MovieData, MovieDetails, Review, SentimentAnalysis } from '@/types/movie';
 
 // OMDb API base URL - Using free tier API
-const OMDB_API_KEY = process.env.OMDB_API_KEY || '4a3b711b';
+const OMDB_API_KEY = process.env.OMDB_API_KEY || '47c63e5';
 const OMDB_BASE_URL = 'https://www.omdbapi.com/';
 
 // Simulated reviews database for demo purposes
